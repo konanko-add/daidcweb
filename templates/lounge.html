@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>잡담방</title>
+  <style>
+    body {font-family: system-ui; max-width:800px; margin:20px auto;}
+    textarea, input {width:100%; padding:8px; margin:4px 0;}
+    .msg {border-bottom:1px solid #ddd; padding:8px 0;}
+  </style>
+</head>
+<body>
+  <h1>💬 잡담방</h1>
+  <form method="post" action="{{ url_for('lounge.post') }}">
+    <input name="nick" placeholder="닉네임" required>
+    <input name="department" placeholder="부서 (선택)">
+    <textarea name="text" rows="3" placeholder="무엇이든 적으세요" required></textarea>
+    <button type="submit">올리기</button>
+  </form>
+  <hr>
+  {% for m in messages %}
+  <div class="msg">
+    <b>{{m['nick']}}</b> ({{m['department'] or '—'}}): {{m['text']}}<br>
+    <small>{{m['created_at']}}</small>
+    {% if is_admin %}
+      <form method="post" action="{{ url_for('lounge.delete', msg_id=m['id']) }}">
+        <button>삭제</button>
+      </form>
+    {% endif %}
+  </div>
+  {% endfor %}
+</body>
+</html>
